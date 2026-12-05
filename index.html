@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>МебельДом</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+    body { background-color: #f4f4f4; color: #333; }
+
+    header { background: #2f3e46; color: #fff; padding: 20px; text-align: center; }
+    nav a { margin: 0 15px; color: #fff; text-decoration: none; font-weight: bold; }
+
+    section { padding: 40px 20px; max-width: 1100px; margin: auto; }
+    .hero { background: url('https://images.unsplash.com/photo-1588854337111-725e40d29c3f?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover; height: 400px; display: flex; align-items: center; justify-content: center; color: #fff; text-shadow: 0 2px 5px rgba(0,0,0,0.6); }
+    .hero h2 { font-size: 48px; }
+
+    .catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+    .product { background: #fff; border-radius: 8px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: 0.3s; }
+    .product:hover { transform: translateY(-5px); }
+    .product img { width: 100%; border-radius: 5px; }
+    .product h3 { margin: 10px 0; }
+    .product .price { font-weight: bold; color: #2f3e46; }
+    .product button { margin-top: 10px; padding: 8px 12px; background: #2f3e46; color: white; border: none; border-radius: 5px; cursor: pointer; }
+
+    .cart-btn { position: fixed; top: 20px; right: 20px; background: #f57c00; color: #fff; padding: 10px 15px; border-radius: 5px; cursor: pointer; z-index: 10; }
+
+    .cart-modal, .order-form { display: none; position: fixed; top: 60px; right: 20px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); width: 300px; z-index: 100; }
+    .cart-modal h3, .order-form h3 { margin-bottom: 10px; }
+    .cart-modal ul { list-style: none; max-height: 200px; overflow-y: auto; margin-bottom: 10px; }
+    .cart-modal li { margin-bottom: 5px; }
+    .cart-modal button, .order-form button { margin-top: 10px; width: 100%; padding: 10px; border: none; background: #2f3e46; color: white; border-radius: 5px; cursor: pointer; }
+
+    .about, .contact { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+
+    footer { text-align: center; padding: 20px; background: #2f3e46; color: #fff; margin-top: 40px; }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+.wripper{
+ background: #22C1C3;
+background: linear-gradient(0deg, rgba(34, 193, 195, 1) 0%, rgba(253, 187, 45, 1) 100%);
+}
+#topBtn {
+  display: none;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 100;
+  font-size: 25px;
+  border: none;
+  background-color: #2f3e46;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+#topBtn:hover {
+  background-color: #f57c00;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #2f3e46;
+  padding: 20px;
+  color: white;
+  transition: box-shadow 0.3s ease;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2f3e46;
+  padding: 15px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header .logo {
+  font-size: 24px;
+  color: white;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.burger {
+  display: none;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  nav {
+    display: none;
+    flex-direction: column;
+    background: #2f3e46;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    width: 200px;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  nav.show {
+    display: flex;
+  }
+
+  .burger {
+    display: block;
+  }
+}
+:root {
+  --bg-color: #f4f4f4;
+  --text-color: #222;
+  --header-color: #2f3e46;
+  --accent-color: #f57c00;
+}
+
+body.dark {
+  --bg-color: #121212;
+  --text-color: #eee;
+  --header-color: #1e1e1e;
+  --accent-color: #ffa500;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background 0.3s, color 0.3s;
+}
+body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+header, nav {
+  background-color: var(--header-color);
+}
+
+.product button,
+.cart-btn,
+#topBtn {
+  background-color: var(--accent-color);
+}
+.product {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.product:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transform: translateY(-8px);
+}
+
+#theme-toggle {
+  margin-left: 20px;
+  font-size: 20px;
+  padding: 6px 10px;
+  background: none;
+  color: rgb(0, 0, 0);
+  border: 1px solid rgb(0, 0, 0);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.filter-btn {
+  background-color: #f57c00;
+  color: white;
+  border: none;
+  padding: 16px 32px;        
+  margin: 8px 12px;          
+  font-size: 18px;         
+  font-weight: 600;
+  border-radius: 35px;      
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+  min-width: 140px;         
+  display: inline-block;     
+  text-align: center;
+  user-select: none;         
+}
+
+.filter-btn:hover {
+  background-color: #e96b00;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.filter-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(245, 124, 0, 0.4);
+}
+
+.filter-btn.active {
+  background-color: #333;
+  color: white;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px);
+}
+
+#cart-icon {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  background: #fff;
+  padding: 10px 15px;
+  border-radius: 30px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 2000;
+}
+
+
+#cart-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  background: #fefefe;
+  box-shadow: -3px 0 15px rgba(0,0,0,0.1);
+  transform: translateX(100%);
+  transition: 0.4s ease;
+  z-index: 1999;
+}
+
+#cart-modal.open {
+  transform: translateX(0);
+}
+
+.cart-content {
+  padding: 25px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+#cart-items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+#cart-items li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 6px;
+}
+
+.cart-total {
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.btn-clear,
+.btn-close {
+  background-color: #333;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.btn-clear:hover,
+.btn-close:hover {
+  background-color: #000;
+}
+
+
+#checkout-btn {
+  background-color: #f57c00;
+  color: white;
+  border: none;
+  padding: 12px 0;
+  font-size: 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  user-select: none;
+}
+
+#checkout-btn:hover {
+  background-color: #e06c00;
+}
+
+#checkout-btn:active {
+  background-color: #b85500;
+}
+.sort-container {
+  margin: 20px auto;
+  max-width: 300px;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.sort-container label {
+  font-size: 18px;
+  margin-right: 10px;
+  color: #333;
+}
+
+.sort-container select {
+  padding: 10px 14px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.sort-container select:hover {
+  background-color: #fff;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+.order-form input,
+.order-form textarea {
+  border: 1px solid #ddd;
+  transition: 0.3s ease;
+}
+
+.order-form input:focus,
+.order-form textarea:focus {
+  border-color: #f57c00;
+  box-shadow: 0 0 5px rgba(245, 124, 0, 0.3);
+}
+
+.product .price {
+  background: #f57c00;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  font-size: 14px;
+}
+
+.label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #e91e63;
+  color: white;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+  </style>
+ <link rel="apple-touch-icon" sizes="192x192" href="falcon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="falcon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="falcon/favicon-16x16.png">
+<link rel="manifest" href="falcon/site.webmanifest">
+</head>
+<body>
+
+  <header>
+    <h1>МебельДом</h1>
+     <div style="text-align:center; margin-bottom: 20px;">
+  <input type="text" id="search-input" placeholder="Поиск по товарам..."
+         oninput="filterProducts()" style="padding:10px; width:100%; max-width:400px; border:1px solid #ccc; border-radius:5px;">
+</div>
+    <nav id="navbar">
+      <a href="#about">О компании</a>
+      <a href="#contact">Подписка</a>
+    </nav>
+
+    <div class="burger" onclick="toggleMenu()">☰</div>
+    <button id="theme-toggle" onclick="toggleTheme()">🌙</button>
+  </header>
+ <div id="category-filter" style="text-align: center; margin: 40px 0;">
+  <button class="filter-btn" onclick="filterCategory('all')">Все</button>
+  <button class="filter-btn" onclick="filterCategory('диваны')">Диваны</button>
+  <button class="filter-btn" onclick="filterCategory('кровати')">Кровати</button>
+  <button class="filter-btn" onclick="filterCategory('столы')">Столы</button>
+  <button class="filter-btn" onclick="filterCategory('стулья')">Стулья</button>
+  <button class="filter-btn" onclick="filterCategory('шкафы')">Шкафы</button>
+
+<div class="sort-container">
+  <label for="sort-select">Сортировка:</label>
+  <select id="sort-select" onchange="sortProducts()">
+    <option value="default">По умолчанию</option>
+    <option value="price-asc">Цена ↑</option>
+    <option value="price-desc">Цена ↓</option>
+    <option value="name-asc">Название A–Z</option>
+    <option value="name-desc">Название Z–A</option>
+  </select>
+</div>
+
+<div id="product-list">
+<div id="cart-icon" onclick="toggleCart()">
+  🛒 <span id="cart-count">0</span>
+</div>
+
+
+<div id="cart-modal">
+  <div class="cart-content">
+    <h2>Ваша корзина</h2>
+    <ul id="cart-items"></ul>
+    <p class="cart-total">Итого: <span id="cart-total">0</span>₽</p>
+    <button class="btn-clear" onclick="clearCart()">Очистить</button>
+    <button class="btn-close" onclick="toggleCart()">Закрыть</button>
+  </div>
+</div>
+
+
+
+  <section class="hero">
+    <h2>Создайте уют с нашей мебелью</h2>
+  </section>
+
+     <section id="sofa">
+    <h2 style="text-align: center; margin-bottom: 30px;">Каталог Диванов</h2>
+    <div class="catalog">
+      <div class="product" data-id="1" data-category="диваны" data-name="Диван Комфорт" data-price="27900">
+  <img src="https://www.mebel-xxi.ru/upload/shop_1/1/1/4/item_11480/item_11480.jpg"
+       alt="Диван"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'Диван Комфорт',
+         'Уютный диван с мягкой обивкой и современным дизайном. Идеально впишется в интерьер вашей гостиной.',
+         'https://www.mebel-xxi.ru/upload/shop_1/1/1/4/item_11480/item_11480.jpg'
+       )">
+  <h3>Диван "Комфорт</h3>
+  <p class="price">Цена: 27 900₽</p>
+<button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+
+      <div class="product" data-id="2" data-category="диваны" data-name="Диван-кровать ДКД 2000.1 ДСВ" data-price="28400">
+  <img src="https://eurostyle.kg/files/products/divan-krovat-dkd-2000.1-ruchka-chernaya-matovaya-dsv-p15778-2.jpg.270x180e.webp"
+       alt="Диван"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'Диван-кровать ДКД 2000.1 ДСВ',
+         'Стильная и удобная кровать для комфортного сна и уюта в спальне. Подходит под любой интерьер!',
+         'https://eurostyle.kg/files/products/divan-krovat-dkd-2000.1-ruchka-chernaya-matovaya-dsv-p15778-2.jpg.270x180e.webp'
+       )">
+  <h3>Диван-кровать ДКД 2000.1 ДСВ</h3>
+  <p class="price">28 400₽</p>
+ <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+      <div class="product" data-id="3" data-category="диваны" data-name="Роберт прямой диван" data-price="101335">
+  <img src="https://eurostyle.kg/files/products/richard-pryamoj-divan--p15747-0.png.270x180e.webp"
+       alt="Диван"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'Роберт прямой диван',
+         'Стильный, удобный и практичный диван — отлично подойдёт для гостиной или спальни. Подходит для ежедневного сна и отдыха.',
+         'https://eurostyle.kg/files/products/richard-pryamoj-divan--p15747-0.png.270x180e.webp'
+       )">
+  <h3>Роберт прямой диван</h3>
+  <p class="price">101 335₽</p>
+  <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+</div>
+
+
+     <section id="bad">
+    <h2 style="text-align: center; margin-bottom: 30px;">Каталог Кроватей</h2>
+    <div class="catalog">
+      <div class="product" data-id="4" data-category="кровати" data-name="Кровать 160 с подъемным механизмом Чикаго Вайт Имп" data-price="24400">
+  <img src="https://eurostyle.kg/files/products/krovat-160-s-podemnym-mehanizmom-chikago-vajt-imp-p15805-0.png.270x180e.webp"
+       alt="Кровать"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'Кровать 160 с подъемным механизмом Чикаго Вайт Имп',
+         'Стильная и удобная кровать для комфортного сна и уюта в спальне. Подходит под любой интерьер!',
+         'https://eurostyle.kg/files/products/krovat-160-s-podemnym-mehanizmom-chikago-vajt-imp-p15805-0.png.270x180e.webp'
+       )">
+  <h3>Кровать 160 с подъемным механизмом Чикаго Вайт Имп</h3>
+  <p class="price">24 400₽</p>
+  <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+      <div class="product" data-id="5" data-category="кровати" data-name="Кровать КРД 900.1 ДСВ" data-price="15650">
+  <img src="https://eurostyle.kg/files/products/krovat-krd-900.1-dsv-p15781-0.jpg.270x180e.webp"
+       alt="Кровать"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'Кровать КРД 900.1 ДСВ',
+         'Коллекция «Лавис» – это уникальная модульная система, созданная специально для подростков, которые стремятся к стильному и удобному интерьеру в своей комнате. Одной из главных особенностей коллекции «Лавис» являются уникальные фасады с рельефной вертикальной фрезеровкой.',
+         'https://eurostyle.kg/files/products/krovat-krd-900.1-dsv-p15781-0.jpg.270x180e.webp'
+       )">
+  <h3>Кровать КРД 900.1 ДСВ</h3>
+  <p class="price">15 650₽</p>
+<button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+      <div class="product" data-id="6" data-category="кровати" data-name="Кровать двойная 76.14 с ПМ Фиделия ОЛМ" data-price="48750">
+  <img src="https://eurostyle.kg/files/products/krovat-dvojnaya-76.14-s-pm-fideliya-olm-p15773-0.png.960x580.webp"
+       alt="Кровать"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'Кровать двойная 76.14 с ПМ Фиделия ОЛМ',
+         'Стильная и удобная кровать для комфортного сна и уюта в спальне. Подходит под любой интерьер!',
+         'https://eurostyle.kg/files/products/krovat-dvojnaya-76.14-s-pm-fideliya-olm-p15773-0.png.960x580.webp'
+       )">
+  <h3>Кровать двойная 76.14 с ПМ Фиделия ОЛМ</h3>
+  <p class="price">48 750₽</p>
+  <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+</div>
+
+
+<section id="table">
+    <h2 style="text-align: center; margin-bottom: 30px;">Каталог Столов</h2>
+    <div class="catalog">
+      <div class="product" data-id="7" data-category="столы" data-name="Стол МС-6 Мори ДСВ" data-price="6100">
+  <img src="https://eurostyle.kg/files/products/stol-ms-6-mori-dsv-p15816-0.png.270x180e.webp"
+       alt="Стол"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'Стол МС-6 Мори ДСВ',
+         'Мебель «Мори» отлично подойдет для спальни, или для обстановки комнаты подростка, где отсутствуют детский дизайн, но уже есть частично элементы первой взрослой жизни. Минимализм модульной системы «Мори» поможет рационально разграничить зону даже небольшой комнаты в доме.',
+         'https://eurostyle.kg/files/products/stol-ms-6-mori-dsv-p15816-0.png.270x180e.webp'
+       )">
+  <h3>Стол МС-6 Мори ДСВ</h3>
+  <p class="price">6 100₽</p>
+  <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+      <div class="product" data-id="8" data-category="столы" data-name="Стол туалетный 76,12 Фиделия ОЛМ" data-price="10450">
+  <img src="https://eurostyle.kg/files/products/stol-tualetnyj-7612-fideliya-olm-p15764-0.png.270x180e.webp"
+       alt="Стол"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'Стол туалетный 76,12 Фиделия ОЛМ',
+         'Стол туалетный 76.12 Фиделия (серый камень / мрамор черный / ДВПО: серый камень / ПВХ серый камень / профиль: Masa Decor серый камень) от известного производителя отлично подойдет для многих квартир. Большой опыт в производстве позволил создать красивую, удобную и недорогую мебель которая прослужит вам долго.',
+         'https://eurostyle.kg/files/products/stol-tualetnyj-7612-fideliya-olm-p15764-0.png.270x180e.webp'
+       )">
+  <h3>Стол туалетный 76,12 Фиделия ОЛМ</h3>
+  <p class="price">10 450₽</p>
+  <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+      <div class="product" data-id="9" data-category="столы" data-name="VEGA T32 D(100-135)x750 стол раздвижной со стеклом" data-price="26780">
+  <img src="https://eurostyle.kg/files/products/vega-t32-d100-135x750-stol-razdvizhnoj-so-steklom-p15756-0.png.270x180e.webp"
+       alt="Стол"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'VEGA T32 D(100-135)x750 стол раздвижной со стеклом',
+         'Оттенок мебели может незначительно отличаться от цвета мебели на фото из-за различия цветопередачи разных типов мониторов.',
+         'https://eurostyle.kg/files/products/vega-t32-d100-135x750-stol-razdvizhnoj-so-steklom-p15756-0.png.270x180e.webp'
+       )">
+  <h3>VEGA T32 D(100-135)x750 стол раздвижной со стеклом</h3>
+  <p class="price">26 780₽</p>
+ <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+   </div>
+
+
+<section id="chair">
+    <h2 style="text-align: center; margin-bottom: 30px;">Каталог Стульев</h2>
+    <div class="catalog">
+      <div class="product" data-id="10" data-category="стулья" data-name="ЛОТУС R 360 стул" data-price="8950">
+  <img src="https://eurostyle.kg/files/products/lotus-r-360-stul-p15758-0.png.270x180e.webp"
+       alt="Стул"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'ЛОТУС R 360 стул',
+         'Оттенок мебели может незначительно отличаться от цвета мебели на фото из-за различия цветопередачи разных типов мониторов.',
+         'https://eurostyle.kg/files/products/lotus-r-360-stul-p15758-0.png.270x180e.webp'
+       )">
+  <h3>ЛОТУС R 360 стул</h3>
+  <p class="price">8 950₽</p>
+  <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+
+      <div class="product" data-id="11" data-category="стулья" data-name="NORRIS стул" data-price="9990">
+  <img src="https://eurostyle.kg/files/products/norris-stul-p15759-0.png.270x180e.webp"
+       alt="Стул"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'NORRIS стул',
+         'Оттенок мебели может незначительно отличаться от цвета мебели на фото из-за различия цветопередачи разных типов мониторов.',
+         'https://eurostyle.kg/files/products/norris-stul-p15759-0.png.270x180e.webp'
+       )">
+  <h3>NORRIS стул</h3>
+  <p class="price">9 990₽</p>
+  <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+
+      <div class="product" data-id="12" data-category="стулья" data-name="КСтул СВИТ 360 Лст" data-price="10100">
+  <img src="https://eurostyle.kg/files/products/stul-svit-360-lst-p15540-0.png.270x180e.webp"
+       alt="Стул"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'КСтул СВИТ 360 Лст',
+         'Оттенок мебели может незначительно отличаться от цвета мебели на фото из-за различия цветопередачи разных типов мониторов.',
+         'https://eurostyle.kg/files/products/stul-svit-360-lst-p15540-0.png.270x180e.webp'
+       )">
+  <h3>Стул СВИТ 360 Лст</h3>
+  <p class="price">10 100₽</p>
+  <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+</div>
+
+
+<section id="closet">
+    <h2 style="text-align: center; margin-bottom: 30px;">Каталог Шкафов</h2>
+    <div class="catalog">
+      <div class="product" data-id="13" data-category="шкафы" data-name="Шкаф МШ 900.2 (МП/3) Мори ДСВ" data-price="13830">
+  <img src="https://eurostyle.kg/files/products/shkaf-msh-900.2-mp3-mori-dsv-p15820-0.png.270x180e.webp"
+       alt="Шкаф"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'Шкаф МШ 900.2 (МП/3) Мори ДСВ',
+         'Оттенок мебели может незначительно отличаться от цвета мебели на фото из-за различия цветопередачи разных типов мониторов.',
+         'https://eurostyle.kg/files/products/shkaf-msh-900.2-mp3-mori-dsv-p15820-0.png.270x180e.webp'
+       )">
+  <h3>Шкаф МШ 900.2 (МП/3) Мори ДСВ</h3>
+  <p class="price">13 830₽</p>
+  <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+
+      <div class="product" data-id="14" data-category="шкафы" data-name="Шкаф угловой (МП) Чикаго Имп" data-price="15800">
+  <img src="https://eurostyle.kg/files/products/shkaf-uglovoj-mp-chikago-imp-p15810-0.png.270x180e.webp"
+       alt="Шкаф"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'Шкаф угловой (МП) Чикаго Имп',
+         'Оттенок мебели может незначительно отличаться от цвета мебели на фото из-за различия цветопередачи разных типов мониторов.',
+         'https://eurostyle.kg/files/products/shkaf-uglovoj-mp-chikago-imp-p15810-0.png.270x180e.webp'
+       )">
+  <h3>Шкаф угловой (МП) Чикаго Имп</h3>
+  <p class="price">15 800₽</p>
+  <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+      <div class="product" data-id="15" data-category="шкафы" data-name="Шкаф 4д2ящ (МП) Чикаго Имп" data-price="132950">
+  <img src="https://eurostyle.kg/files/products/shkaf-4d2yasch-mp-chikago-imp-p15809-0.png.960x580.webp"
+       alt="Шкаф"
+       style="cursor:pointer;"
+       onclick="openModal(
+         'Шкаф 4д2ящ (МП) Чикаго Имп',
+         'Оттенок мебели может незначительно отличаться от цвета мебели на фото из-за различия цветопередачи разных типов мониторов.',
+         'https://eurostyle.kg/files/products/shkaf-4d2yasch-mp-chikago-imp-p15809-0.png.960x580.webp'
+       )">
+  <h3>Шкаф 4д2ящ (МП) Чикаго Имп</h3>
+  <p class="price">132 950₽</p>
+  <button onclick="addToCart(this)">Добавить в корзину</button>
+</div>
+</div>
+</div>
+  </section>
+
+<canvas id="petal-canvas"></canvas>
+  <section id="about" class="about" style="margin-top: 40px;">
+    <h2>О компании</h2>
+    <p>МебельДом — это команда профессионалов, создающих качественную и стильную мебель. Мы работаем с 2015 года и гордимся более чем 10 000 довольных клиентов по всей России.</p>
+  </section>
+  <section id="contact" class="contact" style="margin-top: 40px;">
+    <h2>Подпишитесь на новости и акции!</h2>
+  <form id="subscribe-form" onsubmit="subscribe(event)" style="margin-top: 20px;">
+    <input type="email" id="email" placeholder="Ваш email" required
+           style="padding:10px; width:250px; max-width:80%; border:1px solid #ccc; border-radius:5px;">
+    <button type="submit" style="padding:10px 20px; background:#f57c00; color:#fff; border:none; border-radius:5px; cursor:pointer;">
+      Подписаться
+    </button>
+  </form>
+  <p id="subscribe-message" style="margin-top:15px; color:green;"></p>
+  </section>
+</div>
+  <footer>
+    &copy; 2025 МебельДом. Все права защищены.
+  </footer>
+
+
+  <script>
+   let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function saveCart() {
+  localStorage.setItem('cart', JSON.stringify(cart));
+  renderCart();
+}
+
+function addToCart(button) {
+  const product = button.closest('.product');
+  const id = product.dataset.id;
+  const name = product.dataset.name;
+  const price = parseInt(product.dataset.price);
+
+  const existing = cart.find(item => item.id === id);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({ id, name, price, quantity: 1 });
+  }
+
+  saveCart();
+}
+
+function renderCart() {
+  const cartItems = document.getElementById('cart-items');
+  const cartTotal = document.getElementById('cart-total');
+  const cartCount = document.getElementById('cart-count');
+
+  cartItems.innerHTML = '';
+  let total = 0;
+  let count = 0;
+
+  cart.forEach((item, index) => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      ${item.name} x${item.quantity} — ${item.price * item.quantity}₽
+      <button onclick="removeFromCart(${index})" style="float:right;">🗑</button>
+    `;
+    cartItems.appendChild(li);
+    total += item.price * item.quantity;
+    count += item.quantity;
+  });
+
+  cartTotal.textContent = total;
+  cartCount.textContent = count;
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  saveCart();
+}
+
+function clearCart() {
+  cart = [];
+  saveCart();
+}
+
+function toggleCart() {
+  document.getElementById('cart-modal').classList.toggle('open');
+}
+
+window.onload = () => {
+  renderCart();
+};
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  saveCart();
+}
+ function openModal(title, desc, img) {
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-desc').textContent = desc;
+    document.getElementById('modal-image').src = img;
+    document.getElementById('product-modal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('product-modal').style.display = 'none';
+  }
+   function filterProducts() {
+    const input = document.getElementById('search-input').value.toLowerCase();
+    const products = document.querySelectorAll('.product');
+
+    products.forEach(product => {
+      const name = product.querySelector('h3').textContent.toLowerCase();
+      if (name.includes(input)) {
+        product.style.display = 'block';
+      } else {
+        product.style.display = 'none';
+      }
+    });
+  }
+
+window.onscroll = function () {
+  const btn = document.getElementById("topBtn");
+  if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+    btn.style.display = "block";
+  } else {
+    btn.style.display = "none";
+  }
+};
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+window.addEventListener('scroll', function () {
+  const header = document.querySelector('header');
+  if (window.scrollY > 10) {
+    header.style.boxShadow = '0 2px 6px rgba(0,0,0,0.3)';
+  } else {
+    header.style.boxShadow = 'none';
+  }
+});
+  function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+  }
+function toggleTheme() {
+    const body = document.body;
+    const isDark = body.classList.toggle('dark');
+
+    
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+    
+    document.getElementById('theme-toggle').textContent = isDark ? '☀️' : '🌙';
+  }
+
+  
+  window.onload = () => {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      document.body.classList.add('dark');
+      document.getElementById('theme-toggle').textContent = '☀️';
+    }
+  };
+
+    function subscribe(event) {
+    event.preventDefault(); 
+
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('subscribe-message');
+
+    
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      message.style.color = 'red';
+      message.textContent = 'Введите корректный email';
+      return;
+    }
+
+    
+    message.style.color = 'green';
+    message.textContent = 'Спасибо за подписку!';
+
+   
+    document.getElementById('email').value = '';
+  }
+  function filterCategory(category, event) {
+  const products = document.querySelectorAll('.product');
+  const buttons = document.querySelectorAll('.filter-btn');
+
+  products.forEach(product => {
+    const itemCategory = product.getAttribute('data-category');
+    product.style.display = (category === 'all' || itemCategory === category) ? 'block' : 'none';
+  });
+
+  buttons.forEach(btn => btn.classList.remove('active'));
+  if (event) event.target.classList.add('active');
+}
+function filterCategory(category) {
+  const products = document.querySelectorAll('.product');
+  const buttons = document.querySelectorAll('.filter-btn');
+
+  products.forEach(product => {
+    const itemCategory = product.getAttribute('data-category');
+    product.style.display = (category === 'all' || itemCategory === category) ? 'block' : 'none';
+  });
+
+  buttons.forEach(btn => btn.classList.remove('active'));
+
+  
+  event.target.classList.add('active');
+}
+function sortProducts() {
+    const sortValue = document.getElementById('sort-select').value;
+    const container = document.getElementById('product-list');
+    const products = Array.from(container.querySelectorAll('.product'));
+
+    products.sort((a, b) => {
+      const priceA = parseFloat(a.dataset.price);
+      const priceB = parseFloat(b.dataset.price);
+      const nameA = a.dataset.name.toLowerCase();
+      const nameB = b.dataset.name.toLowerCase();
+
+      switch (sortValue) {
+        case 'price-asc': return priceA - priceB;
+        case 'price-desc': return priceB - priceA;
+        case 'name-asc': return nameA.localeCompare(nameB);
+        case 'name-desc': return nameB.localeCompare(nameA);
+        default: return 0;
+      }
+    });
+
+    container.innerHTML = '';
+    products.forEach(product => container.appendChild(product));
+  }
+  function sortProducts() {
+  const sortValue = document.getElementById('sort-select').value;
+  const allProducts = Array.from(document.querySelectorAll('.product'));
+
+  // Сортировка
+  allProducts.sort((a, b) => {
+    const priceA = parseFloat(a.dataset.price);
+    const priceB = parseFloat(b.dataset.price);
+    const nameA = a.dataset.name.toLowerCase();
+    const nameB = b.dataset.name.toLowerCase();
+
+    switch (sortValue) {
+      case 'price-asc': return priceA - priceB;
+      case 'price-desc': return priceB - priceA;
+      case 'name-asc': return nameA.localeCompare(nameB);
+      case 'name-desc': return nameB.localeCompare(nameA);
+      default: return 0;
+    }
+  });
+
+  // Перерисовать каждый товар в его родительскую .catalog
+  allProducts.forEach(product => {
+    product.parentNode.appendChild(product);
+  });
+}
+const canvas = document.getElementById('petal-canvas');
+const ctx = canvas.getContext('2d');
+const petals = [];
+const colors = ['#F8C8DC', '#F4A7C7', '#FBE0E6'];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+class Petal {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = -20;
+    this.size = 10 + Math.random() * 20;
+    this.speed = 1 + Math.random() * 3;
+    this.spin = (Math.random() - 0.5) * 0.05;
+    this.angle = Math.random() * Math.PI * 2;
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+  }
+  update() {
+    this.y += this.speed;
+    this.angle += this.spin;
+    if (this.y > canvas.height) this.reset();
+  }
+  draw() {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.angle);
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(this.size / 2, this.size / 3, this.size / 2, this.size, 0, this.size);
+    ctx.bezierCurveTo(-this.size / 2, this.size, -this.size / 2, this.size / 3, 0, 0);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+for (let i = 0; i < 50; i++) petals.push(new Petal());
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  petals.forEach(p => {
+    p.update();
+    p.draw();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+  </script>
+
+<style>
+  canvas#petal-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: -1; /* за контентом */
+    background: linear-gradient(#FFE4E1, #FFF0F5);
+  }
+</style>
+
+<div id="product-modal" style="
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.6);
+  z-index:200;
+  align-items:center;
+  justify-content:center;">
+  <div style="
+    background:#fff;
+    padding:20px;
+    border-radius:8px;
+    max-width:500px;
+    width:90%;
+    position:relative;">
+    
+    <span onclick="closeModal()" style="
+      position:absolute;
+      top:10px; right:15px;
+      font-size:22px;
+      cursor:pointer;">&times;</span>
+    
+    <h2 id="modal-title"></h2>
+    <img id="modal-image" src="" alt="" style="width:100%; border-radius:5px; margin:15px 0;">
+    <p id="modal-desc"></p>
+  </div>
+</div>
+<button onclick="scrollToTop()" id="topBtn" title="Наверх">⬆</button>
+</body>
+</html>
